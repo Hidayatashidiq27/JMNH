@@ -299,7 +299,7 @@ const App: React.FC = () => {
             <LaporanPapan transactions={periodTransactions} periodLabel={periodLabel} />
           )}
 
-          {activeTab === 'transactions' && (
+          {activeTab === 'transactions' && isAdmin && (
             <div className="space-y-4">
               <div className="flex justify-end gap-2">
                 <button

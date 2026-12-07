@@ -13,9 +13,11 @@ const Layout: React.FC<LayoutProps> = ({ children, activeTab, setActiveTab, isAd
   const tabs = [
     { id: 'dashboard', label: 'Dashboard', icon: <LayoutDashboard className="w-5 h-5 md:w-6 md:h-6" /> },
     { id: 'laporan', label: 'Laporan', icon: <ClipboardList className="w-5 h-5 md:w-6 md:h-6" /> },
-    { id: 'transactions', label: 'Kas & Transaksi', icon: <Wallet className="w-5 h-5 md:w-6 md:h-6" /> },
     ...(isAdmin
-      ? [{ id: 'receipts', label: 'Bukti Foto', icon: <ImageIcon className="w-5 h-5 md:w-6 md:h-6" /> }]
+      ? [
+          { id: 'transactions', label: 'Transaksi', icon: <Wallet className="w-5 h-5 md:w-6 md:h-6" /> },
+          { id: 'receipts', label: 'Bukti Foto', icon: <ImageIcon className="w-5 h-5 md:w-6 md:h-6" /> },
+        ]
       : []),
   ];
 

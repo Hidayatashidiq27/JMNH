@@ -4,7 +4,7 @@ import { Transaction } from '../types';
 import { AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, PieChart, Pie, Cell, Legend } from 'recharts';
 import jsPDF from 'jspdf';
 import autoTable from 'jspdf-autotable';
-import { FileDown, DownloadCloud, UploadCloud, Wallet, Sparkles, Bell, FileText, QrCode, ScrollText } from 'lucide-react';
+import { FileDown, DownloadCloud, UploadCloud, Wallet, ScrollText } from 'lucide-react';
 
 interface DashboardProps {
   transactions: Transaction[];
@@ -372,30 +372,6 @@ const Dashboard: React.FC<DashboardProps> = ({ transactions, openingBalance, per
             </button>
           </div>
         )}
-      </div>
-
-      {/* Recommended Features Card */}
-      <div className="bg-emerald-50 border border-emerald-200 rounded-2xl p-6">
-        <h4 className="text-emerald-800 font-bold mb-3 flex items-center gap-2">
-          <Sparkles className="w-5 h-5 text-emerald-600" /> Rekomendasi Fitur Mendatang
-        </h4>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-          <div className="bg-white p-4 rounded-xl shadow-sm border border-emerald-100 hover:scale-105 transition-transform cursor-pointer">
-            <Bell className="w-5 h-5 mb-2 text-blue-500" />
-            <h5 className="font-semibold text-emerald-900 text-sm">Notifikasi Pengingat Bayar</h5>
-            <p className="text-xs text-emerald-700 mt-1">Ingatkan admin untuk tagihan rutin (Listrik, Air, Kebersihan) via WhatsApp.</p>
-          </div>
-          <div className="bg-white p-4 rounded-xl shadow-sm border border-emerald-100 hover:scale-105 transition-transform cursor-pointer">
-            <FileText className="w-5 h-5 mb-2 text-red-500" />
-            <h5 className="font-semibold text-emerald-900 text-sm">Export Laporan PDF/Excel</h5>
-            <p className="text-xs text-emerald-700 mt-1">Cetak laporan bulanan otomatis untuk ditempel di papan pengumuman masjid.</p>
-          </div>
-          <div className="bg-white p-4 rounded-xl shadow-sm border border-emerald-100 hover:scale-105 transition-transform cursor-pointer">
-            <QrCode className="w-5 h-5 mb-2 text-indigo-500" />
-            <h5 className="font-semibold text-emerald-900 text-sm">Integrasi QRIS Masjid</h5>
-            <p className="text-xs text-emerald-700 mt-1">Input otomatis data infaq digital yang masuk melalui QRIS masjid ke sistem ini.</p>
-          </div>
-        </div>
       </div>
     </div>
   );
