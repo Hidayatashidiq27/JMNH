@@ -10,9 +10,10 @@ interface DashboardProps {
   transactions: Transaction[];
   openingBalance?: number;
   periodLabel?: string;
+  isAdmin?: boolean;
 }
 
-const Dashboard: React.FC<DashboardProps> = ({ transactions, openingBalance, periodLabel }) => {
+const Dashboard: React.FC<DashboardProps> = ({ transactions, openingBalance, periodLabel, isAdmin = false }) => {
   const [currentPage, setCurrentPage] = useState(1);
   const [searchTerm, setSearchTerm] = useState('');
   const itemsPerPage = 10;
@@ -290,13 +291,15 @@ const Dashboard: React.FC<DashboardProps> = ({ transactions, openingBalance, per
               <ScrollText className="w-5 h-5 text-slate-500" />
               Riwayat Transaksi
             </h4>
-            <button 
-              onClick={handleExportPDF}
-              className="text-[10px] sm:text-xs bg-red-50 text-red-700 px-3 py-1.5 rounded-lg hover:bg-red-100 transition-all border border-red-200 font-bold flex items-center gap-2 w-fit"
-            >
-              <FileDown className="w-3.5 h-3.5" />
-              Download Laporan (PDF)
-            </button>
+            {isAdmin && (
+              <button
+                onClick={handleExportPDF}
+                className="text-[10px] sm:text-xs bg-red-50 text-red-700 px-3 py-1.5 rounded-lg hover:bg-red-100 transition-all border border-red-200 font-bold flex items-center gap-2 w-fit"
+              >
+                <FileDown className="w-3.5 h-3.5" />
+                Download Laporan (PDF)
+              </button>
+            )}
           </div>
           
           {/* Pencarian */}

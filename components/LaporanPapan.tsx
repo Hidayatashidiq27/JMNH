@@ -8,6 +8,7 @@ import autoTable from 'jspdf-autotable';
 interface LaporanPapanProps {
   transactions: Transaction[];
   periodLabel?: string;
+  isAdmin?: boolean;
 }
 
 const formatIDR = (val: number) =>
@@ -21,7 +22,7 @@ const formatTanggal = (iso: string) => {
   }
 };
 
-const LaporanPapan: React.FC<LaporanPapanProps> = ({ transactions, periodLabel }) => {
+const LaporanPapan: React.FC<LaporanPapanProps> = ({ transactions, periodLabel, isAdmin = false }) => {
   const masuk = transactions
     .filter((t) => t.type === 'IN')
     .sort((a, b) => new Date(a.date).getTime() - new Date(b.date).getTime());
@@ -101,16 +102,18 @@ const LaporanPapan: React.FC<LaporanPapanProps> = ({ transactions, periodLabel }
 
   return (
     <div className="space-y-4">
-      {/* Toolbar */}
-      <div className="flex justify-end">
-        <button
-          onClick={handleDownloadPDF}
-          className="inline-flex items-center gap-2 text-xs md:text-sm font-semibold bg-white text-emerald-700 px-4 py-2.5 rounded-xl ring-1 ring-emerald-200 shadow-sm hover:shadow-md hover:bg-emerald-50 transition-all active:scale-95"
-        >
-          <FileDown className="w-4 h-4" />
-          Download PDF
-        </button>
-      </div>
+      {/* Toolbar — Download PDF khusus admin */}
+      {isAdmin && (
+        <div className="flex justify-end">
+          <button
+            onClick={handleDownloadPDF}
+            className="inline-flex items-center gap-2 text-xs md:text-sm font-semibold bg-white text-emerald-700 px-4 py-2.5 rounded-xl ring-1 ring-emerald-200 shadow-sm hover:shadow-md hover:bg-emerald-50 transition-all active:scale-95"
+          >
+            <FileDown className="w-4 h-4" />
+            Download PDF
+          </button>
+        </div>
+      )}
 
       <div className="bg-gradient-to-br from-emerald-700 to-emerald-900 text-white rounded-3xl shadow-xl shadow-emerald-900/20 overflow-hidden ring-1 ring-emerald-900/10">
         {/* Header */}
