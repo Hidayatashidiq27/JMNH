@@ -32,17 +32,20 @@ const LoginForm: React.FC<LoginFormProps> = ({ onLogin, onCancel }) => {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-emerald-900 px-4 py-12 relative overflow-hidden">
+    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-emerald-800 via-emerald-900 to-emerald-950 px-4 py-12 relative overflow-hidden">
       {/* Background patterns */}
-      <div className="absolute inset-0 opacity-10 pointer-events-none">
-        <div className="absolute top-0 left-0 w-64 h-64 bg-white rounded-full -translate-x-1/2 -translate-y-1/2 blur-3xl"></div>
-        <div className="absolute bottom-0 right-0 w-96 h-96 bg-emerald-400 rounded-full translate-x-1/3 translate-y-1/3 blur-3xl"></div>
+      <div className="absolute inset-0 pattern-islamic opacity-40 pointer-events-none"></div>
+      <div className="absolute inset-0 opacity-20 pointer-events-none">
+        <div className="absolute top-0 left-0 w-72 h-72 bg-emerald-300 rounded-full -translate-x-1/2 -translate-y-1/2 blur-3xl"></div>
+        <div className="absolute bottom-0 right-0 w-96 h-96 bg-teal-400 rounded-full translate-x-1/3 translate-y-1/3 blur-3xl"></div>
       </div>
 
-      <div className="max-w-md w-full bg-white rounded-3xl shadow-2xl overflow-hidden z-10">
-        <div className="p-8 text-center bg-emerald-50 flex flex-col items-center">
-          <MoonStar className="w-16 h-16 mb-4 text-emerald-600" />
-          <h2 className="text-2xl font-bold text-emerald-900">Masjid Nurul Huda</h2>
+      <div className="max-w-md w-full bg-white rounded-3xl shadow-2xl shadow-emerald-950/40 overflow-hidden z-10 ring-1 ring-white/10">
+        <div className="p-8 text-center bg-gradient-to-b from-emerald-50 to-white flex flex-col items-center">
+          <span className="grid place-items-center w-20 h-20 mb-4 rounded-3xl bg-emerald-600 text-white shadow-lg shadow-emerald-200">
+            <MoonStar className="w-10 h-10" />
+          </span>
+          <h2 className="text-2xl font-extrabold text-emerald-900">Masjid Nurul Huda</h2>
           <p className="text-emerald-600 text-sm mt-1">Sistem Informasi Kas Digital</p>
         </div>
         

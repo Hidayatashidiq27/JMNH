@@ -4,7 +4,7 @@ import { Transaction } from '../types';
 import { AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, PieChart, Pie, Cell, Legend } from 'recharts';
 import jsPDF from 'jspdf';
 import autoTable from 'jspdf-autotable';
-import { FileDown, DownloadCloud, UploadCloud, Wallet, ScrollText } from 'lucide-react';
+import { FileDown, Wallet, ScrollText, ArrowDownLeft, ArrowUpRight, PiggyBank } from 'lucide-react';
 
 interface DashboardProps {
   transactions: Transaction[];
@@ -155,49 +155,60 @@ const Dashboard: React.FC<DashboardProps> = ({ transactions, openingBalance, per
     <div className="space-y-6">
       {/* Stats Cards */}
       {isPeriod ? (
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-5">
-          <div className="bg-white p-4 md:p-5 rounded-2xl shadow-sm border border-slate-200">
-            <p className="text-slate-500 text-xs md:text-sm font-medium">Saldo Awal</p>
-            <h3 className="text-lg md:text-2xl font-bold text-slate-700 mt-2">{formatIDR(openingBalance || 0)}</h3>
-          </div>
-          <div className="bg-white p-4 md:p-5 rounded-2xl shadow-sm border border-emerald-100">
-            <p className="text-slate-500 text-xs md:text-sm font-medium">Pemasukan</p>
-            <h3 className="text-lg md:text-2xl font-bold text-emerald-600 mt-2">{formatIDR(totalIn)}</h3>
-          </div>
-          <div className="bg-white p-4 md:p-5 rounded-2xl shadow-sm border border-red-100">
-            <p className="text-slate-500 text-xs md:text-sm font-medium">Pengeluaran</p>
-            <h3 className="text-lg md:text-2xl font-bold text-red-600 mt-2">{formatIDR(totalOut)}</h3>
-          </div>
-          <div className="bg-gradient-to-br from-emerald-600 to-teal-700 p-4 md:p-5 rounded-2xl shadow-lg text-white relative overflow-hidden">
-            <div className="absolute top-0 right-0 p-3 opacity-20">
-              <Wallet className="w-12 h-12" strokeWidth={1.5} />
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-4">
+          <div className="bg-white rounded-2xl p-4 md:p-5 ring-1 ring-slate-200/70 shadow-sm hover:shadow-md transition-shadow">
+            <div className="flex items-center justify-between">
+              <p className="text-[11px] md:text-xs font-semibold text-slate-400 uppercase tracking-wide">Saldo Awal</p>
+              <span className="grid place-items-center w-8 h-8 rounded-xl bg-slate-100 text-slate-500"><PiggyBank className="w-4 h-4" /></span>
             </div>
-            <p className="text-emerald-100 text-xs md:text-sm font-medium">Saldo Akhir</p>
-            <h3 className="text-lg md:text-2xl font-bold mt-2">{formatIDR(closingBalance)}</h3>
+            <h3 className="text-base md:text-2xl font-extrabold text-slate-700 mt-3 num">{formatIDR(openingBalance || 0)}</h3>
+          </div>
+          <div className="bg-white rounded-2xl p-4 md:p-5 ring-1 ring-slate-200/70 shadow-sm hover:shadow-md transition-shadow">
+            <div className="flex items-center justify-between">
+              <p className="text-[11px] md:text-xs font-semibold text-slate-400 uppercase tracking-wide">Pemasukan</p>
+              <span className="grid place-items-center w-8 h-8 rounded-xl bg-emerald-100 text-emerald-600"><ArrowDownLeft className="w-4 h-4" /></span>
+            </div>
+            <h3 className="text-base md:text-2xl font-extrabold text-emerald-600 mt-3 num">{formatIDR(totalIn)}</h3>
+          </div>
+          <div className="bg-white rounded-2xl p-4 md:p-5 ring-1 ring-slate-200/70 shadow-sm hover:shadow-md transition-shadow">
+            <div className="flex items-center justify-between">
+              <p className="text-[11px] md:text-xs font-semibold text-slate-400 uppercase tracking-wide">Pengeluaran</p>
+              <span className="grid place-items-center w-8 h-8 rounded-xl bg-rose-100 text-rose-600"><ArrowUpRight className="w-4 h-4" /></span>
+            </div>
+            <h3 className="text-base md:text-2xl font-extrabold text-rose-600 mt-3 num">{formatIDR(totalOut)}</h3>
+          </div>
+          <div className="relative overflow-hidden rounded-2xl p-4 md:p-5 bg-gradient-to-br from-emerald-600 to-teal-700 text-white shadow-lg shadow-emerald-600/25">
+            <div className="absolute -right-3 -top-3 opacity-20"><Wallet className="w-20 h-20" strokeWidth={1.25} /></div>
+            <div className="flex items-center justify-between relative">
+              <p className="text-[11px] md:text-xs font-semibold text-emerald-50/90 uppercase tracking-wide">Saldo Akhir</p>
+              <span className="grid place-items-center w-8 h-8 rounded-xl bg-white/20"><Wallet className="w-4 h-4" /></span>
+            </div>
+            <h3 className="text-lg md:text-2xl font-extrabold mt-3 num relative">{formatIDR(closingBalance)}</h3>
           </div>
         </div>
       ) : (
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <div className="bg-white p-6 rounded-2xl shadow-sm border border-emerald-100 relative overflow-hidden">
-            <div className="absolute top-0 right-0 p-4 opacity-10 text-emerald-600">
-              <DownloadCloud className="w-16 h-16" strokeWidth={1} />
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-5">
+          <div className="bg-white rounded-2xl p-5 md:p-6 ring-1 ring-slate-200/70 shadow-sm hover:shadow-md transition-shadow">
+            <div className="flex items-center justify-between">
+              <p className="text-xs md:text-sm font-semibold text-slate-400 uppercase tracking-wide">Total Pemasukan</p>
+              <span className="grid place-items-center w-10 h-10 rounded-xl bg-emerald-100 text-emerald-600"><ArrowDownLeft className="w-5 h-5" /></span>
             </div>
-            <p className="text-slate-500 text-sm font-medium">Total Pemasukan</p>
-            <h3 className="text-2xl font-bold text-emerald-600 mt-2">{formatIDR(totalIn)}</h3>
+            <h3 className="text-2xl md:text-3xl font-extrabold text-emerald-600 mt-3 num">{formatIDR(totalIn)}</h3>
           </div>
-          <div className="bg-white p-6 rounded-2xl shadow-sm border border-red-100 relative overflow-hidden">
-            <div className="absolute top-0 right-0 p-4 opacity-10 text-red-600">
-              <UploadCloud className="w-16 h-16" strokeWidth={1} />
+          <div className="bg-white rounded-2xl p-5 md:p-6 ring-1 ring-slate-200/70 shadow-sm hover:shadow-md transition-shadow">
+            <div className="flex items-center justify-between">
+              <p className="text-xs md:text-sm font-semibold text-slate-400 uppercase tracking-wide">Total Pengeluaran</p>
+              <span className="grid place-items-center w-10 h-10 rounded-xl bg-rose-100 text-rose-600"><ArrowUpRight className="w-5 h-5" /></span>
             </div>
-            <p className="text-slate-500 text-sm font-medium">Total Pengeluaran</p>
-            <h3 className="text-2xl font-bold text-red-600 mt-2">{formatIDR(totalOut)}</h3>
+            <h3 className="text-2xl md:text-3xl font-extrabold text-rose-600 mt-3 num">{formatIDR(totalOut)}</h3>
           </div>
-          <div className="bg-gradient-to-br from-emerald-600 to-teal-700 p-6 rounded-2xl shadow-lg text-white relative overflow-hidden">
-            <div className="absolute top-0 right-0 p-4 opacity-20">
-              <Wallet className="w-16 h-16" strokeWidth={1.5} />
+          <div className="relative overflow-hidden rounded-2xl p-5 md:p-6 bg-gradient-to-br from-emerald-600 to-teal-700 text-white shadow-lg shadow-emerald-600/25">
+            <div className="absolute -right-4 -top-4 opacity-20"><Wallet className="w-24 h-24" strokeWidth={1.25} /></div>
+            <div className="flex items-center justify-between relative">
+              <p className="text-xs md:text-sm font-semibold text-emerald-50/90 uppercase tracking-wide">Saldo Kas Saat Ini</p>
+              <span className="grid place-items-center w-10 h-10 rounded-xl bg-white/20"><Wallet className="w-5 h-5" /></span>
             </div>
-            <p className="text-emerald-100 text-sm font-medium">Saldo Kas Saat Ini</p>
-            <h3 className="text-3xl font-bold mt-2">{formatIDR(balance)}</h3>
+            <h3 className="text-3xl md:text-4xl font-extrabold mt-3 num relative">{formatIDR(balance)}</h3>
           </div>
         </div>
       )}
