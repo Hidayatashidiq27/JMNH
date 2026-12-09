@@ -1,5 +1,5 @@
 
-import React from 'react';
+import React, { useState } from 'react';
 import { Transaction } from '../types';
 import { MoonStar, FileDown } from 'lucide-react';
 import jsPDF from 'jspdf';
@@ -27,6 +27,10 @@ const LaporanPapan: React.FC<LaporanPapanProps> = ({ transactions, periodLabel, 
   const isPeriod = openingBalance !== undefined;
   const saldoAwal = openingBalance || 0;
 
+  // Mode tampilan: 'berjalan' (termasuk saldo bawaan) atau 'bulanIni' (murni bulan itu).
+  const [mode, setMode] = useState<'berjalan' | 'bulanIni'>('berjalan');
+  const showAwal = isPeriod && mode === 'berjalan';
+
   const masuk = transactions
     .filter((t) => t.type === 'IN')
     .sort((a, b) => new Date(a.date).getTime() - new Date(b.date).getTime());
@@ -36,8 +40,9 @@ const LaporanPapan: React.FC<LaporanPapanProps> = ({ transactions, periodLabel, 
 
   const totalMasuk = masuk.reduce((s, t) => s + t.amount, 0);
   const totalKeluar = keluar.reduce((s, t) => s + t.amount, 0);
+  const selisihBulan = totalMasuk - totalKeluar; // murni bulan ini (bisa minus)
   // Saldo akhir = saldo bawaan (bulan sebelumnya) + pemasukan - pengeluaran periode ini.
-  const saldoAkhir = saldoAwal + totalMasuk - totalKeluar;
+  const saldoAkhir = saldoAwal + selisihBulan;
 
   const handleDownloadPDF = () => {
     const doc = new jsPDF();
@@ -134,6 +139,32 @@ const LaporanPapan: React.FC<LaporanPapanProps> = ({ transactions, periodLabel, 
             </div>
             <h3 className="text-xl md:text-3xl font-extrabold tracking-wide mt-1">LAPORAN KEUANGAN</h3>
             <p className="text-emerald-200/90 text-xs md:text-sm mt-1">Periode: {periodLabel || 'Semua Waktu'}</p>
+
+            {isPeriod && (
+              <div className="mt-4 inline-flex p-1 rounded-full bg-emerald-950/40 ring-1 ring-white/15 relative select-none">
+                <span
+                  className={`absolute top-1 bottom-1 w-[calc(50%-4px)] rounded-full bg-white shadow transition-all duration-300 ${
+                    mode === 'berjalan' ? 'left-1' : 'left-[calc(50%+3px)]'
+                  }`}
+                ></span>
+                <button
+                  onClick={() => setMode('berjalan')}
+                  className={`relative z-10 px-4 py-1.5 text-[11px] md:text-sm font-semibold rounded-full transition-colors ${
+                    mode === 'berjalan' ? 'text-emerald-800' : 'text-white/80'
+                  }`}
+                >
+                  Saldo Berjalan
+                </button>
+                <button
+                  onClick={() => setMode('bulanIni')}
+                  className={`relative z-10 px-4 py-1.5 text-[11px] md:text-sm font-semibold rounded-full transition-colors ${
+                    mode === 'bulanIni' ? 'text-emerald-800' : 'text-white/80'
+                  }`}
+                >
+                  Bulan Ini
+                </button>
+              </div>
+            )}
           </div>
         </div>
 
@@ -142,7 +173,7 @@ const LaporanPapan: React.FC<LaporanPapanProps> = ({ transactions, periodLabel, 
           {/* PEMASUKAN */}
           <div className="p-4 md:p-6 md:border-r border-white/15">
             <h4 className="text-center font-bold text-base md:text-lg tracking-wide mb-3 text-emerald-50">PEMASUKAN</h4>
-            {isPeriod && (
+            {showAwal && (
               <div className="flex items-start justify-between gap-2 py-1.5 mb-1 px-2 rounded-lg bg-white/10 border border-white/15">
                 <div className="min-w-0">
                   <p className="text-sm md:text-base font-semibold leading-tight">Saldo Awal</p>
@@ -177,11 +208,23 @@ const LaporanPapan: React.FC<LaporanPapanProps> = ({ transactions, periodLabel, 
           </div>
         </div>
 
-        {/* Saldo Akhir */}
-        <div className="bg-black/25 px-4 md:px-6 py-4 flex items-center justify-between">
-          <span className="text-base md:text-xl font-bold tracking-wide">SALDO AKHIR</span>
-          <span className="text-xl md:text-3xl font-extrabold num">{formatIDR(saldoAkhir)}</span>
-        </div>
+        {/* Saldo Akhir / Selisih */}
+        {isPeriod && mode === 'bulanIni' ? (
+          <div className={`px-4 md:px-6 py-4 flex items-center justify-between ${selisihBulan < 0 ? 'bg-rose-950/40' : 'bg-black/25'}`}>
+            <div>
+              <span className="text-base md:text-xl font-bold tracking-wide">SELISIH BULAN INI</span>
+              <span className={`ml-2 text-[11px] md:text-xs font-semibold px-2 py-0.5 rounded-full ${selisihBulan < 0 ? 'bg-rose-500/30 text-rose-100' : 'bg-emerald-400/25 text-emerald-100'}`}>
+                {selisihBulan < 0 ? 'Defisit' : 'Surplus'}
+              </span>
+            </div>
+            <span className={`text-xl md:text-3xl font-extrabold num ${selisihBulan < 0 ? 'text-rose-200' : ''}`}>{formatIDR(selisihBulan)}</span>
+          </div>
+        ) : (
+          <div className="bg-black/25 px-4 md:px-6 py-4 flex items-center justify-between">
+            <span className="text-base md:text-xl font-bold tracking-wide">SALDO AKHIR</span>
+            <span className="text-xl md:text-3xl font-extrabold num">{formatIDR(saldoAkhir)}</span>
+          </div>
+        )}
       </div>
     </div>
   );
