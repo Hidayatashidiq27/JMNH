@@ -141,24 +141,24 @@ const LaporanPapan: React.FC<LaporanPapanProps> = ({ transactions, periodLabel, 
             <p className="text-emerald-200/90 text-xs md:text-sm mt-1">Periode: {periodLabel || 'Semua Waktu'}</p>
 
             {isPeriod && (
-              <div className="mt-4 inline-flex p-1 rounded-full bg-emerald-950/40 ring-1 ring-white/15 relative select-none">
+              <div className="mt-4 relative flex mx-auto w-[260px] max-w-full p-1 rounded-full bg-emerald-950/40 ring-1 ring-white/15">
                 <span
-                  className={`absolute top-1 bottom-1 w-[calc(50%-4px)] rounded-full bg-white shadow transition-all duration-300 ${
-                    mode === 'berjalan' ? 'left-1' : 'left-[calc(50%+3px)]'
+                  className={`pointer-events-none absolute top-1 bottom-1 left-1 w-[calc(50%-0.25rem)] rounded-full bg-white shadow-sm transition-transform duration-300 ease-out ${
+                    mode === 'bulanIni' ? 'translate-x-full' : 'translate-x-0'
                   }`}
                 ></span>
                 <button
                   onClick={() => setMode('berjalan')}
-                  className={`relative z-10 px-4 py-1.5 text-[11px] md:text-sm font-semibold rounded-full transition-colors ${
-                    mode === 'berjalan' ? 'text-emerald-800' : 'text-white/80'
+                  className={`relative z-10 flex-1 text-center whitespace-nowrap px-2 py-1.5 text-[11px] md:text-sm font-semibold rounded-full transition-colors ${
+                    mode === 'berjalan' ? 'text-emerald-800' : 'text-white/75 hover:text-white'
                   }`}
                 >
                   Saldo Berjalan
                 </button>
                 <button
                   onClick={() => setMode('bulanIni')}
-                  className={`relative z-10 px-4 py-1.5 text-[11px] md:text-sm font-semibold rounded-full transition-colors ${
-                    mode === 'bulanIni' ? 'text-emerald-800' : 'text-white/80'
+                  className={`relative z-10 flex-1 text-center whitespace-nowrap px-2 py-1.5 text-[11px] md:text-sm font-semibold rounded-full transition-colors ${
+                    mode === 'bulanIni' ? 'text-emerald-800' : 'text-white/75 hover:text-white'
                   }`}
                 >
                   Bulan Ini
