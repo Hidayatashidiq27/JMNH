@@ -296,7 +296,7 @@ const App: React.FC = () => {
           )}
 
           {activeTab === 'laporan' && (
-            <LaporanPapan transactions={periodTransactions} periodLabel={periodLabel} isAdmin={isAdmin} />
+            <LaporanPapan transactions={periodTransactions} periodLabel={periodLabel} openingBalance={openingBalance} isAdmin={isAdmin} />
           )}
 
           {activeTab === 'transactions' && isAdmin && (

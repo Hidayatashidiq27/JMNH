@@ -8,6 +8,7 @@ import autoTable from 'jspdf-autotable';
 interface LaporanPapanProps {
   transactions: Transaction[];
   periodLabel?: string;
+  openingBalance?: number;
   isAdmin?: boolean;
 }
 
@@ -22,7 +23,10 @@ const formatTanggal = (iso: string) => {
   }
 };
 
-const LaporanPapan: React.FC<LaporanPapanProps> = ({ transactions, periodLabel, isAdmin = false }) => {
+const LaporanPapan: React.FC<LaporanPapanProps> = ({ transactions, periodLabel, openingBalance, isAdmin = false }) => {
+  const isPeriod = openingBalance !== undefined;
+  const saldoAwal = openingBalance || 0;
+
   const masuk = transactions
     .filter((t) => t.type === 'IN')
     .sort((a, b) => new Date(a.date).getTime() - new Date(b.date).getTime());
@@ -32,7 +36,8 @@ const LaporanPapan: React.FC<LaporanPapanProps> = ({ transactions, periodLabel, 
 
   const totalMasuk = masuk.reduce((s, t) => s + t.amount, 0);
   const totalKeluar = keluar.reduce((s, t) => s + t.amount, 0);
-  const saldoAkhir = totalMasuk - totalKeluar;
+  // Saldo akhir = saldo bawaan (bulan sebelumnya) + pemasukan - pengeluaran periode ini.
+  const saldoAkhir = saldoAwal + totalMasuk - totalKeluar;
 
   const handleDownloadPDF = () => {
     const doc = new jsPDF();
@@ -52,7 +57,10 @@ const LaporanPapan: React.FC<LaporanPapanProps> = ({ transactions, periodLabel, 
 
     autoTable(doc, {
       head: [['PEMASUKAN', 'Rp']],
-      body: masuk.map((t) => [`${formatTanggal(t.date)}  ${t.activity}`, fmt(t.amount)]),
+      body: [
+        ...(isPeriod ? [['Saldo Awal (bawaan bulan lalu)', fmt(saldoAwal)]] : []),
+        ...masuk.map((t) => [`${formatTanggal(t.date)}  ${t.activity}`, fmt(t.amount)]),
+      ],
       foot: [['Total Pemasukan', fmt(totalMasuk)]],
       startY: 38,
       margin: { left: 14 },
@@ -134,6 +142,15 @@ const LaporanPapan: React.FC<LaporanPapanProps> = ({ transactions, periodLabel, 
           {/* PEMASUKAN */}
           <div className="p-4 md:p-6 md:border-r border-white/15">
             <h4 className="text-center font-bold text-base md:text-lg tracking-wide mb-3 text-emerald-50">PEMASUKAN</h4>
+            {isPeriod && (
+              <div className="flex items-start justify-between gap-2 py-1.5 mb-1 px-2 rounded-lg bg-white/10 border border-white/15">
+                <div className="min-w-0">
+                  <p className="text-sm md:text-base font-semibold leading-tight">Saldo Awal</p>
+                  <p className="text-[10px] md:text-xs text-white/60">bawaan bulan sebelumnya</p>
+                </div>
+                <p className="text-sm md:text-base font-bold whitespace-nowrap num">{formatIDR(saldoAwal)}</p>
+              </div>
+            )}
             {masuk.length === 0 ? (
               <p className="text-center text-white/50 text-sm py-4">Tidak ada pemasukan pada periode ini.</p>
             ) : (
